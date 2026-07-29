@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plates - The Ultimate Culinary Social App</title>
+    <style>
+        :root {
+            --primary: #FF5A5F;
+            --primary-dark: #E0484D;
+            --bg-color: #FAFAFA;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --card-bg: #FFFFFF;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212;
+                --text-main: #F5F5F5;
+                --text-muted: #A0A0A0;
+                --card-bg: #1E1E1E;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .hero {
+            padding: 100px 24px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255,90,95,0.1) 0%, rgba(255,255,255,0) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s, transform 0.2s;
+            box-shadow: 0 4px 14px rgba(255,90,95,0.4);
+        }
+
+        .download-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .features {
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        footer {
+            background-color: var(--card-bg);
+            padding: 60px 24px 40px 24px;
+            text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            header { padding: 20px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Plates.</div>
+        <a href="#download" class="download-btn" style="padding: 10px 20px; font-size: 0.9rem; box-shadow: none;">Get the App</a>
+    </header>
+
+    <section class="hero">
+        <h1>Share Your Culinary Journey</h1>
+        <p>Connect with food enthusiasts, share your best recipes, and discover a world of flavors. Build your profile, earn ranks, and get certified.</p>
+        <a href="#download" class="download-btn">Download on the App Store</a>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">Everything You Need in One Place</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🍲 Dynamic Feed & Recipes</h3>
+                <p>Scroll through a personalized feed of beautiful food photos and detailed recipes. Like, save, and comment on your favorite dishes instantly.</p>
+            </div>
+            <div class="card">
+                <h3>💬 Realtime Chat & DMs</h3>
+                <p>Connect with other chefs and food lovers. Our realtime messaging system lets you share tips and discuss recipes without missing a beat.</p>
+            </div>
+            <div class="card">
+                <h3>🏆 Ranks, Badges & Certificates</h3>
+                <p>Level up your culinary status! Earn exclusive badges, climb the ranks, and request official certifications to show off your cooking skills.</p>
+            </div>
+            <div class="card">
+                <h3>🔔 Smart Notifications</h3>
+                <p>Never miss an interaction. Get instant alerts for new followers, comments, likes, and when your certificate requests are reviewed.</p>
+            </div>
+            <div class="card">
+                <h3>📱 Seamless Native Experience</h3>
+                <p>Enjoy offline mode, dynamic dark theme, fast relational search, and a gorgeous SwiftUI interface built specifically for iOS.</p>
+            </div>
+            <div class="card">
+                <h3>🔒 Secure & Private</h3>
+                <p>Your data is protected with enterprise-grade Row Level Security, ensuring your private messages and profile data remain strictly yours.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="mailto:unifigurestudio@gmail.com">Contact Support</a>
+        </div>
+        <p class="copyright">&copy; 2026 Unifigure Studio. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
