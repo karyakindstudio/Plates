@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,50 +9,31 @@
     <!-- Modern Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* CSS Variables & Design Tokens */
+        /* CSS Variables & Design Tokens (Minimalist Black & White) */
         :root {
-            --primary: #FF5A5F;
-            --primary-dark: #E0484D;
-            --primary-light: rgba(255, 90, 95, 0.1);
+            --bg-color: #000000;
+            --surface-color: #0A0A0A;
+            --surface-hover: #1C1C1E;
             
-            --bg-color: #FAFAFA;
-            --surface-color: #FFFFFF;
-            --surface-hover: #F0F0F0;
+            --text-main: #FFFFFF;
+            --text-muted: #8E8E93;
+            --text-inverse: #000000;
             
-            --text-main: #1A1A1A;
-            --text-muted: #666666;
-            --text-inverse: #FFFFFF;
+            --border-color: #2C2C2E;
+            --border-light: rgba(255, 255, 255, 0.1);
             
-            --border-color: rgba(0, 0, 0, 0.08);
+            --accent-color: #FFFFFF;
             
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
-            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
-            --shadow-lg: 0 20px 40px rgba(255,90,95,0.15);
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.5);
+            --shadow-md: 0 12px 32px rgba(0,0,0,0.8);
             
             --border-radius-lg: 24px;
             --border-radius-md: 16px;
             
             --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-
-        /* Dark Mode Support */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-color: #0F0F13;
-                --surface-color: #1C1C21;
-                --surface-hover: #2A2A30;
-                
-                --text-main: #FFFFFF;
-                --text-muted: #9BA1A6;
-                
-                --border-color: rgba(255, 255, 255, 0.1);
-                
-                --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
-                --shadow-md: 0 8px 24px rgba(0,0,0,0.6);
-            }
         }
 
         /* Base Setup */
@@ -63,16 +44,18 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         h1, h2, h3, h4 {
-            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
             line-height: 1.2;
         }
 
@@ -88,21 +71,15 @@
         /* Layout & Containers */
         .container {
             width: 100%;
-            max-width: 1280px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
         /* Animations */
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(30px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
         }
 
         .animate-fade-up {
@@ -122,11 +99,10 @@
             width: 100%;
             padding: 20px 0;
             z-index: 1000;
-            background-color: rgba(var(--bg-color), 0.8);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-color);
-            transition: var(--transition);
         }
 
         .nav-content {
@@ -136,35 +112,23 @@
         }
 
         .logo {
-            font-family: 'Outfit', sans-serif;
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 800;
-            color: var(--primary);
+            color: var(--text-main);
             letter-spacing: -1px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(135deg, var(--primary) 0%, #FF8C8F 100%);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 18px;
-        }
-
         .nav-links {
             display: flex;
-            gap: 32px;
+            gap: 40px;
             align-items: center;
         }
 
         .nav-links a {
+            font-size: 0.95rem;
             font-weight: 500;
             color: var(--text-muted);
             transition: var(--transition);
@@ -175,74 +139,57 @@
         }
 
         .btn-primary {
-            background-color: var(--primary);
-            color: white !important;
-            padding: 12px 24px;
+            background-color: var(--accent-color);
+            color: var(--text-inverse) !important;
+            padding: 12px 28px;
             border-radius: 100px;
             font-weight: 600;
+            font-size: 0.95rem;
             transition: var(--transition);
-            box-shadow: 0 4px 14px rgba(255,90,95,0.3);
             display: inline-flex;
             align-items: center;
             gap: 8px;
         }
 
         .btn-primary:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            opacity: 0.9;
+            transform: translateY(-1px);
         }
 
         .btn-secondary {
-            background-color: var(--surface-color);
+            background-color: transparent;
             color: var(--text-main);
-            padding: 12px 24px;
+            padding: 12px 28px;
             border-radius: 100px;
             font-weight: 600;
+            font-size: 0.95rem;
             border: 1px solid var(--border-color);
             transition: var(--transition);
         }
 
         .btn-secondary:hover {
             background-color: var(--surface-hover);
-            transform: translateY(-2px);
         }
 
         /* Hero Section */
         .hero {
-            padding: 160px 0 100px 0;
+            padding: 180px 0 100px 0;
             text-align: center;
             position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -10%;
-            width: 120%;
-            height: 150%;
-            background: radial-gradient(circle, var(--primary-light) 0%, rgba(255,255,255,0) 70%);
-            z-index: -1;
-            pointer-events: none;
         }
 
         .hero h1 {
-            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-size: clamp(3rem, 7vw, 6rem);
             font-weight: 800;
             letter-spacing: -2px;
             margin-bottom: 24px;
-            background: linear-gradient(135deg, var(--text-main) 0%, var(--text-muted) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
             font-size: clamp(1.1rem, 2vw, 1.4rem);
             color: var(--text-muted);
             max-width: 600px;
-            margin: 0 auto 40px auto;
+            margin: 0 auto 48px auto;
         }
 
         .hero-buttons {
@@ -252,24 +199,22 @@
             flex-wrap: wrap;
         }
 
-        /* App Preview Mockup */
+        /* Minimalist Phone Mockup */
         .hero-mockup {
-            margin-top: 80px;
+            margin-top: 100px;
             position: relative;
             width: 100%;
-            max-width: 1000px;
+            max-width: 900px;
             margin-left: auto;
             margin-right: auto;
             height: 500px;
-            background: linear-gradient(180deg, var(--surface-color) 0%, var(--bg-color) 100%);
-            border-radius: 24px 24px 0 0;
+            background: var(--surface-color);
+            border-radius: 40px 40px 0 0;
             border: 1px solid var(--border-color);
             border-bottom: none;
-            box-shadow: 0 -20px 60px rgba(0,0,0,0.05);
             overflow: hidden;
             display: flex;
             justify-content: center;
-            animation: float 6s ease-in-out infinite;
         }
         
         .mockup-inner {
@@ -278,73 +223,73 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-top: 40px;
-            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
-            background-size: 20px 20px;
+            padding-top: 60px;
         }
 
         .mockup-ui {
             width: 320px;
-            height: 400px;
-            background: var(--surface-color);
-            border-radius: 32px 32px 0 0;
-            box-shadow: var(--shadow-md);
-            border: 8px solid var(--text-main);
+            height: 440px;
+            background: #000000;
+            border-radius: 40px 40px 0 0;
+            border: 1px solid #333;
             border-bottom: none;
             position: relative;
             padding: 24px;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.8);
         }
 
+        /* Dynamic Island */
         .mockup-ui::before {
             content: '';
             position: absolute;
-            top: 0;
+            top: 12px;
             left: 50%;
             transform: translateX(-50%);
-            width: 120px;
-            height: 24px;
-            background: var(--text-main);
-            border-radius: 0 0 12px 12px;
+            width: 100px;
+            height: 30px;
+            background: #111;
+            border-radius: 20px;
         }
         
         .skeleton-header {
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-top: 24px;
+            margin-top: 32px;
             margin-bottom: 24px;
         }
         
         .skeleton-avatar {
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
-            background: var(--primary-light);
+            background: #1C1C1E;
         }
         
-        .skeleton-text-1 { width: 120px; height: 12px; border-radius: 6px; background: var(--border-color); margin-bottom: 6px; }
-        .skeleton-text-2 { width: 80px; height: 10px; border-radius: 5px; background: var(--border-color); }
-        .skeleton-image { width: 100%; height: 180px; border-radius: 12px; background: linear-gradient(135deg, var(--primary-light) 0%, rgba(255,255,255,0) 100%); margin-bottom: 16px; }
+        .skeleton-text-1 { width: 120px; height: 14px; border-radius: 4px; background: #2C2C2E; margin-bottom: 6px; }
+        .skeleton-text-2 { width: 80px; height: 12px; border-radius: 4px; background: #1C1C1E; }
+        .skeleton-image { width: 100%; height: 200px; border-radius: 12px; background: #1C1C1E; margin-bottom: 16px; }
 
 
         /* Feature Section */
         .features {
-            padding: 120px 0;
-            background-color: var(--surface-color);
+            padding: 140px 0;
+            background-color: var(--bg-color);
+            border-top: 1px solid var(--border-color);
         }
 
         .section-header {
-            text-align: center;
+            text-align: left;
             max-width: 600px;
-            margin: 0 auto 80px auto;
+            margin-bottom: 80px;
         }
 
         .section-header .tag {
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             margin-bottom: 16px;
             display: block;
         }
@@ -357,11 +302,11 @@
         .feature-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 32px;
+            gap: 24px;
         }
 
         .feature-card {
-            background-color: var(--bg-color);
+            background-color: var(--surface-color);
             padding: 40px;
             border-radius: var(--border-radius-lg);
             border: 1px solid var(--border-color);
@@ -369,27 +314,19 @@
         }
 
         .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--primary);
+            border-color: #555;
+            background-color: #0F0F0F;
         }
 
         .feature-icon {
-            width: 56px;
-            height: 56px;
-            background-color: var(--primary-light);
-            color: var(--primary);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
+            font-size: 32px;
             margin-bottom: 24px;
+            color: var(--text-main);
         }
 
         .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 16px;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
         }
 
         .feature-card p {
@@ -399,13 +336,14 @@
 
         /* Gamification Section */
         .gamification {
-            padding: 120px 0;
+            padding: 140px 0;
+            border-top: 1px solid var(--border-color);
         }
 
         .split-layout {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 60px;
+            gap: 80px;
             align-items: center;
         }
 
@@ -417,96 +355,60 @@
         .gamification-content p {
             font-size: 1.2rem;
             color: var(--text-muted);
-            margin-bottom: 32px;
+            margin-bottom: 40px;
         }
 
         .badge-list {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 16px;
         }
 
         .badge-item {
             display: flex;
-            align-items: center;
-            gap: 16px;
-            background: var(--surface-color);
-            padding: 16px 24px;
-            border-radius: var(--border-radius-md);
-            border: 1px solid var(--border-color);
+            align-items: flex-start;
+            gap: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .badge-item:last-child {
+            border-bottom: none;
         }
 
         .badge-icon {
-            font-size: 32px;
+            font-size: 24px;
+            margin-top: 4px;
         }
 
         .badge-info h4 {
             font-size: 1.1rem;
             margin-bottom: 4px;
         }
-        .badge-info p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
-        /* Tech Stack / Security */
-        .security {
-            padding: 120px 0;
-            background-color: var(--surface-color);
-            text-align: center;
-        }
-
-        .security-grid {
-            display: flex;
-            justify-content: center;
-            gap: 48px;
-            margin-top: 60px;
-            flex-wrap: wrap;
-        }
-
-        .security-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
         
-        .security-item span {
-            font-weight: 600;
+        .badge-info p {
+            font-size: 0.95rem;
             color: var(--text-muted);
         }
 
         /* CTA Section */
         .cta {
-            padding: 120px 0;
+            padding: 160px 0;
             text-align: center;
-            background: linear-gradient(135deg, var(--primary) 0%, #FF8C8F 100%);
-            color: white;
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border-color);
         }
 
         .cta h2 {
-            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-size: clamp(3rem, 5vw, 4.5rem);
             margin-bottom: 24px;
-            color: white;
         }
 
         .cta p {
             font-size: 1.2rem;
-            opacity: 0.9;
+            color: var(--text-muted);
             max-width: 600px;
             margin: 0 auto 40px auto;
-        }
-
-        .cta .btn-secondary {
-            background-color: white;
-            color: var(--primary);
-            border: none;
-        }
-
-        .cta .btn-secondary:hover {
-            background-color: #FAFAFA;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
         /* Footer */
@@ -527,33 +429,36 @@
             color: var(--text-muted);
             margin-top: 16px;
             max-width: 300px;
+            font-size: 0.95rem;
         }
 
         .footer-links h4 {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
+            font-size: 1rem;
+            margin-bottom: 24px;
+            font-weight: 600;
         }
 
         .footer-links ul {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
         }
 
         .footer-links a {
             color: var(--text-muted);
+            font-size: 0.95rem;
             transition: var(--transition);
         }
 
         .footer-links a:hover {
-            color: var(--primary);
+            color: var(--text-main);
         }
 
         .footer-bottom {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 24px;
+            padding-top: 32px;
             border-top: 1px solid var(--border-color);
             color: var(--text-muted);
             font-size: 0.9rem;
@@ -563,12 +468,13 @@
         @media (max-width: 900px) {
             .split-layout {
                 grid-template-columns: 1fr;
+                gap: 40px;
             }
             .footer-grid {
                 grid-template-columns: 1fr 1fr;
             }
             .nav-links {
-                display: none; /* Add hamburger menu logic here for production */
+                display: none;
             }
         }
 
@@ -590,13 +496,11 @@
     <nav>
         <div class="container nav-content">
             <a href="#" class="logo">
-                <div class="logo-icon">P</div>
                 Plates.
             </a>
             <div class="nav-links">
                 <a href="#features">Features</a>
-                <a href="#gamification">Badges</a>
-                <a href="#security">Security</a>
+                <a href="#gamification">Curriculum</a>
                 <a href="mailto:unifigurestudio@gmail.com">Contact</a>
             </div>
             <a href="#download" class="btn-primary">Get the App</a>
@@ -606,17 +510,17 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <h1 class="animate-fade-up">Cook. Share.<br>Get Certified.</h1>
-            <p class="animate-fade-up delay-1">Join the ultimate culinary social network. Discover personalized recipes, earn official ranks, and connect with food enthusiasts worldwide.</p>
+            <h1 class="animate-fade-up">The Culinary<br>Community.</h1>
+            <p class="animate-fade-up delay-1">Discover recipes, earn certifications, and connect with chefs worldwide. Designed exclusively for iOS.</p>
             <div class="hero-buttons animate-fade-up delay-2">
                 <a href="#download" class="btn-primary">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"></path></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"></path></svg>
                     Download on App Store
                 </a>
                 <a href="#features" class="btn-secondary">Explore Features</a>
             </div>
 
-            <!-- CSS Only UI Mockup -->
+            <!-- CSS Only UI Mockup matching Plates Dark UI -->
             <div class="hero-mockup animate-fade-up delay-3">
                 <div class="mockup-inner">
                     <div class="mockup-ui">
@@ -640,117 +544,121 @@
     <section id="features" class="features">
         <div class="container">
             <div class="section-header">
-                <span class="tag">App Features</span>
-                <h2>Everything You Need in One Kitchen</h2>
-                <p>Designed natively for iOS, Plates offers a buttery-smooth experience powered by real-time architecture.</p>
+                <span class="tag">Platform Capabilities</span>
+                <h2>Built for Creators.</h2>
             </div>
             
             <div class="feature-grid">
                 <!-- Feature 1 -->
                 <div class="feature-card">
-                    <div class="feature-icon">📱</div>
-                    <h3>Dynamic FYP Feed</h3>
-                    <p>Scroll through a highly personalized feed. Our smart algorithm learns your taste based on likes, saves, and comments to show you the best culinary content.</p>
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><rect x="7" y="7" width="3" height="9"></rect><rect x="14" y="7" width="3" height="5"></rect></svg>
+                    </div>
+                    <h3>Dynamic Feed</h3>
+                    <p>Scroll through a highly personalized grid of recipes. Like, save, and connect through high-quality culinary imagery.</p>
                 </div>
                 <!-- Feature 2 -->
                 <div class="feature-card">
-                    <div class="feature-icon">💬</div>
-                    <h3>Realtime Direct Messaging</h3>
-                    <p>Connect instantly with other chefs. Our built-in chat uses real-time WebSockets so you never miss a tip, trick, or recipe exchange.</p>
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <h3>Realtime Chat</h3>
+                    <p>Direct messaging built on WebSockets. Share recipes and tips with other chefs instantly without leaving the app.</p>
                 </div>
                 <!-- Feature 3 -->
                 <div class="feature-card">
-                    <div class="feature-icon">🔔</div>
-                    <h3>Smart Notifications</h3>
-                    <p>Stay updated effortlessly. Get instant push alerts for new followers, likes, comments on your recipes, and certificate approvals.</p>
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Enterprise Security</h3>
+                    <p>Your data is locked down with strict Row Level Security (RLS) and real-time backend triggers.</p>
                 </div>
                 <!-- Feature 4 -->
                 <div class="feature-card">
-                    <div class="feature-icon">🎨</div>
-                    <h3>Beautiful Native UI</h3>
-                    <p>Built with SwiftUI. Enjoy buttery smooth animations, seamless transitions, and a stunning Dark Mode that puts your food photography center stage.</p>
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <h3>Official Certificates</h3>
+                    <p>Take interactive quizzes inside the app to earn certified badges that display proudly on your profile.</p>
                 </div>
                 <!-- Feature 5 -->
                 <div class="feature-card">
-                    <div class="feature-icon">🔍</div>
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </div>
                     <h3>Relational Search</h3>
-                    <p>Find what you're craving. Our powerful backend search lets you find specific users, tags, or recipes instantly across the entire platform.</p>
+                    <p>Instantly find users, explore trending tags, and discover new recipes across the global database.</p>
                 </div>
                 <!-- Feature 6 -->
                 <div class="feature-card">
-                    <div class="feature-icon">📴</div>
-                    <h3>Offline Resilience</h3>
-                    <p>No internet? No problem. We use an advanced local cache system so you can read your saved recipes even when you're off the grid.</p>
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    </div>
+                    <h3>Offline Cache</h3>
+                    <p>Keep your saved recipes accessible even when your internet connection drops. Seamless data synchronization.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Gamification & Certificates -->
+    <!-- Gamification & Curriculum Section -->
     <section id="gamification" class="gamification">
         <div class="container split-layout">
             <div class="gamification-content">
-                <h2>Level Up Your Culinary Status.</h2>
-                <p>Plates isn't just about sharing; it's about growing. Earn points through community interaction, climb the ranks, and prove your skills.</p>
+                <h2>Master the Fundamentals.</h2>
+                <p>Plates includes a built-in curriculum. From "The Classical Kitchen Brigade System" to advanced techniques, prove your knowledge and earn your rank.</p>
                 
                 <div class="badge-list">
                     <div class="badge-item">
-                        <div class="badge-icon">🎖️</div>
+                        <div class="badge-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        </div>
                         <div class="badge-info">
-                            <h4>Dynamic Ranking System</h4>
-                            <p>From 'Novice Cook' to 'Master Chef', your rank evolves as your posts gain traction.</p>
+                            <h4>Interactive Learning</h4>
+                            <p>Read detailed chapters on culinary arts directly inside the app.</p>
                         </div>
                     </div>
                     <div class="badge-item">
-                        <div class="badge-icon">📜</div>
+                        <div class="badge-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
                         <div class="badge-info">
-                            <h4>Official Certifications</h4>
-                            <p>Take integrated quizzes and request curriculum certificates reviewed by the community.</p>
+                            <h4>Timed Quizzes</h4>
+                            <p>Test your knowledge with integrated quizzes at the end of each module.</p>
                         </div>
                     </div>
                     <div class="badge-item">
-                        <div class="badge-icon">👀</div>
+                        <div class="badge-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
                         <div class="badge-info">
-                            <h4>Profile Visitors Analytics</h4>
-                            <p>Track who's viewing your culinary portfolio with our built-in visitor metrics.</p>
+                            <h4>Verified Badges</h4>
+                            <p>Showcase your verified certifications directly on your public profile.</p>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="gamification-visual" style="background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 24px; padding: 40px; text-align: center; box-shadow: var(--shadow-lg);">
-                <div style="font-size: 80px; margin-bottom: 20px;">👑</div>
-                <h3 style="font-size: 24px; margin-bottom: 10px;">Master Chef Badge</h3>
-                <p style="color: var(--text-muted); margin-bottom: 20px;">Unlocked by reaching 10,000 reputation points and 5 verified certificates.</p>
-                <div style="width: 100%; height: 8px; background: var(--border-color); border-radius: 4px; overflow: hidden;">
-                    <div style="width: 75%; height: 100%; background: var(--primary);"></div>
-                </div>
-                <p style="font-size: 0.9rem; color: var(--primary); margin-top: 12px; font-weight: 600;">7,500 / 10,000 pts</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Security & Architecture -->
-    <section id="security" class="security">
-        <div class="container">
-            <h2>Enterprise-Grade Security</h2>
-            <p style="color: var(--text-muted); max-width: 600px; margin: 16px auto 0 auto;">Your data is protected by industry-leading backend architecture, ensuring complete privacy and stability.</p>
             
-            <div class="security-grid">
-                <div class="security-item">
-                    <div style="font-size: 40px; color: var(--primary);">🛡️</div>
-                    <span>Zero-Trust RLS</span>
+            <!-- Mockup mimicking the Certification Screen -->
+            <div class="gamification-visual" style="background: #000; border: 1px solid var(--border-color); border-radius: 32px; padding: 40px; box-shadow: var(--shadow-md);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <span style="font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase;">Certification</span>
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #1C1C1E; display: flex; align-items: center; justify-content: center;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </div>
                 </div>
-                <div class="security-item">
-                    <div style="font-size: 40px; color: var(--primary);">⚡</div>
-                    <span>Event-Driven Triggers</span>
+                
+                <h3 style="font-size: 2.2rem; margin-bottom: 24px; font-family: 'Outfit', sans-serif;">Culinary<br>Fundamentals</h3>
+                
+                <div style="display: flex; gap: 16px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px;">
+                    <span style="display: flex; align-items: center; gap: 4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 7 mins</span>
+                    <span style="display: flex; align-items: center; gap: 4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg> 4 Chapters</span>
                 </div>
-                <div class="security-item">
-                    <div style="font-size: 40px; color: var(--primary);">🛑</div>
-                    <span>Anti-Spam Rate Limits</span>
-                </div>
-                <div class="security-item">
-                    <div style="font-size: 40px; color: var(--primary);">🔒</div>
-                    <span>Secure Media Storage</span>
+                
+                <div style="border-top: 1px solid var(--border-color); padding-top: 32px;">
+                    <span style="font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 20px;">Learning Material</span>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 12px;">1. The Classical Kitchen Brigade System</h4>
+                    <p style="font-size: 0.95rem; color: #D1D1D6; line-height: 1.5;">To maximize efficiency and eliminate chaos, professional kitchens worldwide operate under a structured hierarchy...</p>
                 </div>
             </div>
         </div>
@@ -759,9 +667,9 @@
     <!-- CTA Section -->
     <section class="cta" id="download">
         <div class="container">
-            <h2>Ready to Start Cooking?</h2>
-            <p>Join thousands of food lovers on Plates today. Free to download on iOS.</p>
-            <a href="#" class="btn-primary btn-secondary" style="font-size: 1.1rem; padding: 16px 32px;">Download for iOS</a>
+            <h2>Ready to Start?</h2>
+            <p>Join the community of culinary creators today.</p>
+            <a href="#" class="btn-primary" style="padding: 16px 40px; font-size: 1.1rem; margin-top: 24px;">Download Plates</a>
         </div>
     </section>
 
@@ -770,10 +678,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <div class="logo">
-                        <div class="logo-icon">P</div>
-                        Plates.
-                    </div>
+                    <div class="logo">Plates.</div>
                     <p>The community platform for culinary creators. Built with native performance and enterprise security.</p>
                 </div>
                 
@@ -782,7 +687,6 @@
                     <ul>
                         <li><a href="mailto:unifigurestudio@gmail.com">Contact Us</a></li>
                         <li><a href="#">About Unifigure Studio</a></li>
-                        <li><a href="#">Support Center</a></li>
                     </ul>
                 </div>
                 
@@ -791,15 +695,14 @@
                     <ul>
                         <li><a href="privacy.html">Privacy Policy</a></li>
                         <li><a href="terms.html">Terms of Service</a></li>
-                        <li><a href="#">Community Guidelines</a></li>
                     </ul>
                 </div>
             </div>
             
             <div class="footer-bottom">
                 <p>&copy; 2026 Unifigure Studio. All rights reserved.</p>
-                <div style="display: flex; gap: 16px; color: var(--text-muted);">
-                    Designed in Swift & SQL
+                <div>
+                    Designed for iOS.
                 </div>
             </div>
         </div>
